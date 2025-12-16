@@ -1,3 +1,4 @@
+using HeroBattle.Api.Services;
 //Cria o “construtor” da aplicação é onde você configura tudo que a aplicação precisa antes de iniciar.
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +9,7 @@ builder.Services.AddControllers();
 
 
 //o ASP.NET Core vai criar um único objeto de BattleService e o mesmo objeto será usado por toda a aplicação
-builder.Services.AddSingleton<BattleService>();
+builder.Services.AddSingleton<BatalhaService>();
 
 //Constrói a aplicação real, com tudo configurado.
 var app = builder.Build();
