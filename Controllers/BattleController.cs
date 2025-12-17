@@ -7,25 +7,41 @@ namespace HeroBattle.Api.Controllers;
 // que já possui recursos prontos para criação de controllers de API (respostas HTTP, rotas, etc.)
 public class BattleController : ControllerBase
 {
-    // Aqui estamos declarando uma dependência do tipo BattleService.
-    // O readonly garante que essa variável só receba valor uma vez,
-    // normalmente no construtor, evitando que ela seja alterada depois.
+
     private readonly BattleService _battleService;
 
-    // Aqui o BattleService é recebido via Injeção de Dependência.
-    // O ASP.NET Core cria a instância automaticamente e passa para o construtor.
+
     public BattleController(BattleService battleService)
     {
-        // Aqui estamos atribuindo a instância recebida ao campo privado.
-        // Como é readonly, essa atribuição não poderá ser feita novamente.
+
         _battleService = battleService;
     }
 
     [HttpGet("/status")]
-    public ActionResult statusBattle()
+    public ActionResult statusBattle() 
     {
         var status = _battleService.statusBattle();
-        return Ok(status);
+        return Ok(status); 
+    }
+
+    [HttpPost("/atakHero")]
+    public ActionResult atakHero()
+    {
+        var atakHero = _battleService.atakHero();
+        return Ok(atakHero);
+    }
+    [HttpPost("/monsterAtak")]
+    public ActionResult monsterAtak()
+    {
+        var atakMonster = _battleService.monsterAtak();
+        return Ok(atakMonster);
+    }
+
+    [HttpPost("/reset")]
+    public ActionResult resetBattle()
+    {
+        var resetBattle = _battleService.resetBattle();
+        return Ok(resetBattle);
     }
 
 

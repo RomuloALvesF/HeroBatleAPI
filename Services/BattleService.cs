@@ -31,12 +31,10 @@ public class BattleService
 
     public string resetBattle()
     {
-
         heroModel.heroLife = 10 ;
         monsterModel.MonsterLife = 10 ;
 
         return $"Hero life is {heroModel.heroLife}, Monster life is {monsterModel.MonsterLife}";
-
     }
 
 }
