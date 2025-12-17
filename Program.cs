@@ -2,14 +2,12 @@ using HeroBattle.Api.Services;
 //Cria o “construtor” da aplicação é onde você configura tudo que a aplicação precisa antes de iniciar.
 var builder = WebApplication.CreateBuilder(args);
 
-
 //Adiciona os controllers ao projeto (as classes que vão receber requisições HTTP).
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 
-
 //o ASP.NET Core vai criar um único objeto de BattleService e o mesmo objeto será usado por toda a aplicação
-builder.Services.AddSingleton<BatalhaService>();
+builder.Services.AddSingleton<BattleService>();
 
 //Constrói a aplicação real, com tudo configurado.
 var app = builder.Build();
